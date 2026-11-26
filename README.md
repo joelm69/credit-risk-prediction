@@ -2,9 +2,16 @@
 
 Which loans will default? An end-to-end platform for **Imara Credit**, a fictional lender built on 66,448 real anonymised loans from a Kenyan digital lender (DSEAfrica credit-risk brief).
 
-**Live:** [Portfolio page](https://joeldataportfolio.streamlit.app/credit_risk) · [Loan scorer](https://loans-scorer-36200435694.us-central1.run.app) · [Tableau dashboards](https://public.tableau.com/views/Credit_Loan_17955314040200/Portfolio_Risk)
+<img src="branding/imara_logo.png" alt="Imara Credit" width="260">
 
-![Imara Credit](branding/imara_logo.png)
+| Try it | Link |
+|---|---|
+| Case study with both dashboards and the scorer | [joeldataportfolio.streamlit.app/credit_risk](https://joeldataportfolio.streamlit.app/credit_risk) |
+| Loan scorer (live model) | [loans-scorer on Cloud Run](https://loans-scorer-36200435694.us-central1.run.app) |
+| Dashboard 1: portfolio risk | [Tableau Public](https://public.tableau.com/views/Credit_Loan_17955314040200/Portfolio_Risk) |
+| Dashboard 2: model performance | [Tableau Public](https://public.tableau.com/views/Credit_Loan_17955314040200/Model_Dashboard) |
+
+> The scorer and the model API scale to zero, so the first score after a quiet spell takes 15–20 seconds while they wake up.
 
 ## Architecture
 
@@ -44,6 +51,29 @@ Cloud Scheduler (hourly)
 - **Extrapolation warnings:** the API flags inputs outside the training ranges for each product.
 - **Least privilege:** one service account per job, each limited to its own secrets, bucket, dataset or service. The model API accepts only identity tokens.
 - **Hosting:** short jobs on Cloud Run (scale to zero). Managed Airflow was replaced by running the same DAG as a scheduled Cloud Run job, so there is no always-on scheduler to pay for.
+
+## Project status
+
+| Part | Status |
+|---|---|
+| Model API, loan scorer, Tableau dashboards | **Live** (Cloud Run scales to zero, so they cost almost nothing at rest) |
+| Ingestion (producer, Kafka, consumer) | **Completed and shut down.** All 68,654 records were streamed in hourly 5,000-row batches in November 2026, then the Confluent cluster was deleted. The code is kept in `src/`. |
+| Orchestration | DAG tested locally with `astro dev` and proven once as a Cloud Run job (9 models, 33 tests, scoring and Sheet refresh in 4 minutes). Its hourly trigger is paused because no new data arrives. |
+
+## Repository layout
+
+```
+src/producer, src/consumer   Kafka producer and consumer (Cloud Run jobs)
+credit_risk/                 dbt project: staging, intermediate, marts and tests
+sql/                         SQL brief exercises with their results
+notebooks/                   loading, EDA and modelling
+models/                      trained pipeline, config and training ranges
+app/                         FastAPI prediction service
+orchestration/               Airflow DAG, Astro project, Cloud Run job build script
+scorer/                      Streamlit loan scorer
+branding/                    Imara Credit logo and brand guide
+ROADMAP.md                   project log: decisions, results and reconciliations
+```
 
 ## Run it
 
