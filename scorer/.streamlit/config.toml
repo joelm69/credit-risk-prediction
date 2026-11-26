@@ -1,0 +1,16 @@
+# Imara Credit brand (branding/brand_guide.md)
+[theme]
+base = "light"
+primaryColor = "#2F3A8F"
+backgroundColor = "#F7F7FA"
+secondaryBackgroundColor = "#E6E8F6"
+textColor = "#1E2030"
+
+[server]
+headless = true
+
+[client]
+toolbarMode = "viewer"   # visitors don't see Streamlit's developer menu (Deploy, Rerun settings)
+
+[browser]
+gatherUsageStats = false

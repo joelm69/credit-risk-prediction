@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_loans
+    description: "One row per loan per lender, duplicates removed (first arrival kept)."
+    columns:
+      - name: id
+        description: "Unique row id from train.csv (one per loan-lender pair)."
+        tests:
+          - unique
+          - not_null
+      - name: target
+        description: "1 = defaulted, 0 = repaid."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+  - name: stg_economic_indicators
+    description: "One row per country, indicator and year (long format). Missing cells have no row."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country, indicator, year]
+    columns:
+      - name: indicator
+        description: "Short snake_case name; NULL would mean a new indicator not in the CASE list."
+        tests:
+          - not_null
+      - name: value
+        tests:
+          - not_null

@@ -1,0 +1,37 @@
+# Virtual environments (rebuild from the requirements files)
+.venv/
+.venv-dbt/
+__pycache__/
+.ipynb_checkpoints/
+
+# Data stays out of git: the raw CSVs come from the brief, everything else is rebuilt by the pipeline
+data/
+exports/
+*.csv
+*.parquet
+
+# Logs and temporary files
+logs/
+*.log
+.DS_Store
+tableau/*.hyper
+
+# Secrets: never commit keys or credentials (they live in Secret Manager)
+.env
+*.pem
+*-key.json
+*credentials*.json
+client_secret*.json
+
+# Tableau workbook holds the Google account used for the Sheets connection (personal email);
+# the dashboards are published on Tableau Public instead
+tableau/
+
+# Personal working notes and social drafts
+learning_log.md
+linkedin_*
+
+# Build copies and caches
+orchestration/include/credit_risk/
+**/__pycache__/
+.DS_Store

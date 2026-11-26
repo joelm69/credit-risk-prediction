@@ -1,0 +1,47 @@
+{
+  "model": "XGBoost",
+  "threshold": 0.8,
+  "features": [
+    "loan_type_grouped",
+    "new_versus_repeat",
+    "total_amount",
+    "duration",
+    "lender_count",
+    "portion_funded_by_lenders",
+    "lending_rate",
+    "prev_loan_count",
+    "prev_loans_settled",
+    "prev_defaults",
+    "prev_default_rate",
+    "prev_avg_amount",
+    "days_since_prev_loan"
+  ],
+  "categorical": [
+    "loan_type_grouped",
+    "new_versus_repeat"
+  ],
+  "numeric": [
+    "total_amount",
+    "duration",
+    "lender_count",
+    "portion_funded_by_lenders",
+    "lending_rate",
+    "prev_loan_count",
+    "prev_loans_settled",
+    "prev_defaults",
+    "prev_default_rate",
+    "prev_avg_amount",
+    "days_since_prev_loan"
+  ],
+  "loan_types_kept": [
+    "Type_1",
+    "Type_2",
+    "Type_4",
+    "Type_5",
+    "Type_6",
+    "Type_7",
+    "Type_9"
+  ],
+  "trained_on_rows": 66448,
+  "cv_pr_auc": 0.207
+}

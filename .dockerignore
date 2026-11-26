@@ -1,0 +1,8 @@
+# The API image is built from the project root (docker build -f app/Dockerfile .).
+# Send Docker only what the image needs; skip the 1.5 GB of virtual environments, data, etc.
+*
+!app/main.py
+!app/requirements.txt
+!models/best_model.pkl
+!models/model_config.json
+!models/training_ranges.json

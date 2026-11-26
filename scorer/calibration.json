@@ -1,0 +1,75 @@
+{
+ "source": "ml.loan_predictions, out-of-fold scores (5-fold CV), 66,448 loans",
+ "bins": [
+  {
+   "score_from": 0.0,
+   "score_to": 0.1,
+   "loans": 23024,
+   "defaults": 33,
+   "default_rate": 0.0014
+  },
+  {
+   "score_from": 0.1,
+   "score_to": 0.2,
+   "loans": 10530,
+   "defaults": 41,
+   "default_rate": 0.0039
+  },
+  {
+   "score_from": 0.2,
+   "score_to": 0.3,
+   "loans": 7506,
+   "defaults": 59,
+   "default_rate": 0.0079
+  },
+  {
+   "score_from": 0.3,
+   "score_to": 0.4,
+   "loans": 6279,
+   "defaults": 80,
+   "default_rate": 0.0127
+  },
+  {
+   "score_from": 0.4,
+   "score_to": 0.5,
+   "loans": 6413,
+   "defaults": 122,
+   "default_rate": 0.019
+  },
+  {
+   "score_from": 0.5,
+   "score_to": 0.6,
+   "loans": 5302,
+   "defaults": 109,
+   "default_rate": 0.0206
+  },
+  {
+   "score_from": 0.6,
+   "score_to": 0.7,
+   "loans": 2749,
+   "defaults": 98,
+   "default_rate": 0.0356
+  },
+  {
+   "score_from": 0.7,
+   "score_to": 0.8,
+   "loans": 1965,
+   "defaults": 108,
+   "default_rate": 0.055
+  },
+  {
+   "score_from": 0.8,
+   "score_to": 0.9,
+   "loans": 1910,
+   "defaults": 211,
+   "default_rate": 0.1105
+  },
+  {
+   "score_from": 0.9,
+   "score_to": 1.0,
+   "loans": 770,
+   "defaults": 226,
+   "default_rate": 0.2935
+  }
+ ]
+}

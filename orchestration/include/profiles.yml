@@ -1,0 +1,15 @@
+# dbt connection for Airflow: same as ~/.dbt/profiles.yml on the laptop. No secrets here:
+# method oauth uses whatever Google login the container has (locally: the mounted laptop login).
+credit_risk:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: credit-risk-515014
+      dataset: analytics
+      location: us-central1
+      threads: 4
+      priority: interactive
+      job_execution_timeout_seconds: 300
+      job_retries: 1

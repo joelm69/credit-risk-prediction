@@ -1,0 +1,7 @@
+# Libraries for the DAG itself (Airflow's Python 3.14). dbt lives in its own venv (see Dockerfile).
+astronomer-cosmos        # turns each dbt model and test into its own Airflow task
+google-cloud-bigquery    # check_new_rows, score_new_loans
+db-dtypes                # lets BigQuery's .to_dataframe() build pandas columns (dates, numbers)
+pyarrow                  # lets load_table_from_dataframe upload pandas to BigQuery
+google-auth              # identity token for the private prediction API
+gspread                  # refresh_sheet

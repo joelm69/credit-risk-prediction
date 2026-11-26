@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    database: credit-risk-515014   # GCP project
+    schema: raw                    # BigQuery dataset the consumer writes to
+    tables:
+      - name: loans_raw
+        description: "One row per loan per lender, as delivered by the consumer from Kafka. May contain duplicates."
+      - name: economic_indicators
+        description: "FRED/World Bank macro indicators, wide: one row per country x indicator, one column per year (YR2001-YR2023). Loaded once from the bucket with bq load."
+
+  - name: ml
+    database: credit-risk-515014
+    schema: ml                     # written by notebooks/modelling.ipynb (Step 9), not by dbt
+    tables:
+      - name: loan_predictions
+        description: "One row per loan: out-of-fold default probability (XGBoost, threshold 0.8), flag, risk band, and 2024 stress-test scores. Replaced on each notebook run."

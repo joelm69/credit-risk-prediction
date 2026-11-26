@@ -1,0 +1,16 @@
+# LOCAL ONLY (astro dev start). Lends the Airflow containers two folders from the laptop:
+#  1. Your Google login (impersonating loans-dbt), read-only. It is mounted, never copied into
+#     the image, so it can't leak through `astro deploy`. The cloud run will use its own identity.
+#  2. The dbt project, read-only, so there's one copy to edit (Cosmos copies it to a temp folder to run).
+x-mounts: &mounts
+  volumes:
+    - ${HOME}/.config/gcloud/application_default_credentials.json:/home/astro/.config/gcloud/application_default_credentials.json:ro
+    - ../credit_risk:/usr/local/airflow/include/credit_risk:ro
+
+services:
+  scheduler:
+    <<: *mounts
+  dag-processor:
+    <<: *mounts
+  triggerer:
+    <<: *mounts

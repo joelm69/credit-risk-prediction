@@ -1,0 +1,11 @@
+# Same versions the model was trained and saved with (.venv). A pickled scikit-learn/XGBoost
+# pipeline should be loaded with the exact versions that saved it.
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+pandas==3.1.1
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
