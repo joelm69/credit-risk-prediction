@@ -58,6 +58,23 @@ if COMPACT:
             "[data-testid='stMain'] [data-testid='stVerticalBlock']{gap:0.6rem}"
             "</style>")
 
+# Phones: Streamlit stacks every pair of columns, which makes the scorer very tall. Keep the
+# field pairs and the three results side by side, with smaller type so they fit.
+st.html("<style>"
+        "@media (max-width: 640px) {"
+        ".block-container{padding-left:0.75rem;padding-right:0.75rem}"
+        "[data-testid='stForm']{padding:0.75rem}"
+        "[data-testid='stForm'] [data-testid='stHorizontalBlock'],"
+        ".st-key-results [data-testid='stHorizontalBlock']{flex-wrap:nowrap;gap:0.6rem}"
+        "[data-testid='stForm'] [data-testid='stColumn'],"
+        ".st-key-results [data-testid='stColumn']{min-width:0;flex:1 1 0;width:auto}"
+        "[data-testid='stForm'] [data-testid='stWidgetLabel'] p{font-size:0.8rem}"
+        ".st-key-results [data-testid='stMetricLabel'] p,.st-key-results .band-label{font-size:0.72rem}"
+        ".st-key-results [data-testid='stMetricValue'] div,.st-key-results .band{font-size:1.25rem !important}"
+        ".placeholder{padding:1.25rem 0.5rem !important}"
+        "}"
+        "</style>")
+
 
 @st.cache_resource
 def api_session() -> AuthorizedSession:
@@ -107,7 +124,7 @@ with form_area, st.form("loan"):
 
 if not submitted and COMPACT:
     with result_area:
-        st.markdown("<div style='padding:5rem 1rem;text-align:center;color:#6B6F80'>"
+        st.markdown("<div class='placeholder' style='padding:5rem 1rem;text-align:center;color:#6B6F80'>"
                     "Fill in a loan and press <b>Score this loan</b>.<br>The result appears here.</div>",
                     unsafe_allow_html=True)
 
@@ -140,13 +157,15 @@ if submitted:
 
         if not COMPACT:
             st.divider()
-        m1, m2, m3 = st.columns(3)
+        with st.container(key="results"):
+            m1, m2, m3 = st.columns(3)
         m1.metric("Risk score", f"{p:.2f}", help="0 to 1. Ranks loans by risk; it is not itself a probability.")
         m2.metric("Past default rate" if COMPACT else "Similar loans that defaulted", f"{rate:.2%}",
                   help=f"Of {seen['loans']:,} past loans scored {seen['score_from']:.1f}–{seen['score_to']:.1f}, "
                        f"{seen['defaults']:,} defaulted (honest out-of-fold scores).")
-        m3.markdown(f"<div style='padding-top:.4rem'>Risk band<br><span style='font-size:1.8rem;"
-                    f"font-weight:600;color:{colour}'>{band}</span></div>", unsafe_allow_html=True)
+        m3.markdown(f"<div style='padding-top:.4rem'><span class='band-label'>Risk band</span><br>"
+                    f"<span class='band' style='font-size:1.8rem;font-weight:600;color:{colour}'>{band}</span></div>",
+                    unsafe_allow_html=True)
 
         ratio = rate / BASE_RATE
         st.markdown(f"Past loans with a score like this defaulted **{rate:.2%}** of the time: "
